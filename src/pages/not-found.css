@@ -1,0 +1,19 @@
+@layer components {
+  .not-found {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.25rem;
+    min-height: 100svh;
+  }
+
+  .not-found h1 {
+    max-width: 16ch;
+    font-size: var(--text-h2);
+  }
+
+  .not-found p {
+    color: var(--ink-2);
+    font-size: var(--text-lead);
+  }
+}

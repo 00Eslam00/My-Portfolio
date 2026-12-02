@@ -1,0 +1,267 @@
+@layer components {
+  .illustration {
+    width: 100%;
+    height: 100%;
+  }
+
+  .illustration path,
+  .illustration line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Saga: white on blueprint blue, in both themes. */
+  .illustration--saga .field {
+    fill: #2a50bd;
+  }
+
+  .illustration--saga .fine {
+    stroke: #fff;
+    stroke-opacity: 0.12;
+    stroke-width: 0.8;
+  }
+
+  .illustration--saga .strong {
+    stroke: #fff;
+    stroke-width: 2.5;
+  }
+
+  .illustration--saga .undo {
+    stroke: #f0c892;
+    stroke-width: 2;
+    stroke-dasharray: 5 7;
+  }
+
+  .illustration--saga .block {
+    stroke: #fff;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+  }
+
+  .illustration--saga .block .t {
+    fill: #5f83e6;
+  }
+
+  .illustration--saga .block .l {
+    fill: #2346a8;
+  }
+
+  .illustration--saga .block .r {
+    fill: #1b3890;
+  }
+
+  .illustration--saga .is-key .t {
+    fill: #fff;
+  }
+
+  .illustration--saga .is-key .l {
+    fill: #c9d6fb;
+  }
+
+  .illustration--saga .is-key .r {
+    fill: #a9bdf5;
+  }
+
+  .illustration--saga text {
+    fill: #fff;
+    stroke: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  @media (max-width: 64rem) {
+    .illustration--saga text {
+      display: none;
+    }
+  }
+
+  .illustration--saga .dot {
+    fill: #fff;
+  }
+
+  .illustration--saga .dot.is-warm {
+    fill: #f0c892;
+  }
+
+  /* Transit: paper map. */
+  .illustration--transit .field {
+    fill: var(--bg-deep);
+  }
+
+  .illustration--transit .zone {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+  }
+
+  .illustration--transit .line {
+    stroke-width: 7;
+  }
+
+  .net-0 .line {
+    stroke: var(--accent);
+  }
+
+  .net-1 .line {
+    stroke: var(--teal);
+  }
+
+  .net-2 .line {
+    stroke: var(--warm);
+  }
+
+  .illustration--transit .line-1 {
+    opacity: 0.55;
+  }
+
+  .illustration--transit .line-2 {
+    opacity: 0.3;
+  }
+
+  .illustration--transit .stop {
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+
+  .illustration--transit .bus {
+    fill: var(--ink);
+    r: 9px;
+  }
+
+  /* Ladder: warm steps. */
+  .illustration--ladder .field {
+    fill: #f1e5d3;
+  }
+
+  .illustration--ladder .rank {
+    fill: #c98f4b;
+  }
+
+  .illustration--ladder .rank-cap,
+  .illustration--ladder .base {
+    stroke: #7a4f1b;
+    stroke-width: 2;
+  }
+
+  .illustration--ladder .climb {
+    stroke: #2a50bd;
+    stroke-width: 4;
+  }
+
+  .illustration--ladder .rating {
+    fill: #f1e5d3;
+    stroke: #2a50bd;
+    stroke-width: 3.5;
+  }
+
+  .illustration--ladder .climber {
+    fill: #2a50bd;
+    r: 10px;
+  }
+
+  [data-theme="dark"] .illustration--ladder .field {
+    fill: #241d17;
+  }
+
+  [data-theme="dark"] .illustration--ladder .rating {
+    fill: #241d17;
+    stroke: #93abff;
+  }
+
+  [data-theme="dark"] .illustration--ladder .climb {
+    stroke: #93abff;
+  }
+
+  [data-theme="dark"] .illustration--ladder .climber {
+    fill: #93abff;
+  }
+
+  [data-theme="dark"] .illustration--ladder :is(.rank-cap, .base) {
+    stroke: #d5a46b;
+  }
+
+  /* Signal: contours on deep teal, in both themes. */
+  .illustration--signal .field {
+    fill: #0c2c38;
+  }
+
+  .illustration--signal .report {
+    fill: #8fd3cb;
+    opacity: 0.4;
+  }
+
+  .illustration--signal .contour {
+    stroke: #4cd5c5;
+    stroke-width: 1.6;
+  }
+
+  .illustration--signal .trace {
+    stroke: #f0c892;
+    stroke-width: 2;
+    stroke-dasharray: 3 8;
+  }
+
+  .illustration--signal :is(.core, .dot) {
+    fill: #f0c892;
+  }
+
+  .illustration--signal .pulse {
+    stroke: #f0c892;
+    stroke-width: 2;
+    fill: none;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: signal-pulse 3.2s ease-out infinite;
+    animation-play-state: paused;
+  }
+
+  .illustration[data-playing="true"] .pulse {
+    animation-play-state: running;
+  }
+
+  @keyframes signal-pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(6);
+      opacity: 0;
+    }
+  }
+
+  /* Lattice: default. */
+  .illustration--lattice .field {
+    fill: var(--bg-deep);
+  }
+
+  .illustration--lattice .link {
+    stroke: var(--accent);
+    stroke-opacity: 0.3;
+    stroke-width: 1.5;
+  }
+
+  .illustration--lattice .route {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+
+  .illustration--lattice .node {
+    fill: var(--accent);
+    fill-opacity: 0.6;
+  }
+
+  .illustration--lattice .hub {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+
+  .illustration--lattice .dot {
+    fill: var(--teal);
+    r: 8px;
+  }
+}

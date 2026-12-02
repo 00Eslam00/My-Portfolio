@@ -1,0 +1,366 @@
+@layer components {
+  .work {
+    background: linear-gradient(var(--bg), var(--bg-deep) 12%, var(--bg-deep) 88%, var(--bg));
+  }
+
+  .project-media__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    gap: 0.25rem;
+    margin: -1rem calc(var(--gutter) * -1) 1.75rem;
+    padding: 0.25rem var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters__option {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 8px;
+    color: var(--ink-2);
+    font-size: var(--text-nav);
+    font-weight: var(--weight-medium);
+    transition: color var(--fast);
+  }
+
+  .filters__option:hover,
+  .filters__option[aria-pressed="true"] {
+    color: var(--ink);
+  }
+
+  .filters__pill {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .filters__label {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .filters__count {
+    opacity: 0.75;
+  }
+
+  /* Grid of drawing sheets */
+  .sheets {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1rem, 1.8vw, 1.75rem);
+  }
+
+  .sheet {
+    grid-column: span 12;
+    min-width: 0;
+  }
+
+  .sheet--7 {
+    grid-column: span 7;
+  }
+
+  .sheet--5 {
+    grid-column: span 5;
+  }
+
+  .sheet__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sheet);
+    background: var(--surface);
+    transition:
+      border-color var(--medium),
+      box-shadow var(--medium);
+  }
+
+  .sheet__link:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .sheet__media {
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    min-height: clamp(15rem, 27vw, 25rem);
+    border-radius: calc(var(--r-sheet) - 1px) calc(var(--r-sheet) - 1px) 0 0;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  .sheet--7 .sheet__media {
+    min-height: clamp(17rem, 33vw, 30rem);
+  }
+
+  .sheet__media-inner {
+    position: absolute;
+    inset: 0;
+    transition: transform 900ms var(--ease);
+  }
+
+  .sheet__link:hover .sheet__media-inner {
+    transform: scale(1.035);
+  }
+
+  /* Title block, as at the foot of an engineering drawing */
+  .sheet__block {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr) auto;
+    border-top: 1px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: 0 0 var(--r-sheet) var(--r-sheet);
+  }
+
+  .sheet__number {
+    padding-top: 1.62rem;
+    text-align: center;
+    color: var(--accent);
+    border-right: 1px solid var(--line);
+  }
+
+  .sheet__main {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1.3rem 1.4rem 1.35rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .sheet__title {
+    display: block;
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-title);
+  }
+
+  .sheet__title-text {
+    background: linear-gradient(var(--accent), var(--accent)) 0 96% / 0 2px no-repeat;
+    transition:
+      background-size 600ms var(--ease),
+      color var(--medium);
+  }
+
+  .sheet__link:hover .sheet__title-text,
+  .sheet__link:focus-visible .sheet__title-text {
+    background-size: 100% 2px;
+    color: var(--accent);
+  }
+
+  .sheet__summary {
+    max-width: 34rem;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .sheet__view {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: start;
+    padding: 1.3rem 1.3rem 0 0;
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    color: var(--accent);
+  }
+
+  .sheet__view svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    transition: transform var(--medium) var(--ease);
+  }
+
+  .sheet__link:hover .sheet__view svg {
+    transform: rotate(45deg);
+  }
+
+  .sheet--5 .sheet__view-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sheet__meta {
+    grid-column: 1 / -1;
+    display: flex;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  .sheet__meta > * {
+    padding: 0.7rem 1rem;
+  }
+
+  .sheet__meta > * + * {
+    border-left: 1px solid var(--line);
+  }
+
+  .sheet__category {
+    color: var(--teal-ink);
+    white-space: nowrap;
+  }
+
+  .sheet__stack {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sheet__year {
+    white-space: nowrap;
+  }
+
+  /* Registration marks that step outwards on hover */
+  .sheet__corners i {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border: 0 solid var(--accent);
+    opacity: 0;
+    transition:
+      opacity var(--fast),
+      inset var(--medium) var(--ease);
+  }
+
+  .sheet__corners i:nth-child(1) {
+    inset: 0 auto auto 0;
+    border-width: 1.5px 0 0 1.5px;
+  }
+
+  .sheet__corners i:nth-child(2) {
+    inset: 0 0 auto auto;
+    border-width: 1.5px 1.5px 0 0;
+  }
+
+  .sheet__corners i:nth-child(3) {
+    inset: auto 0 0 auto;
+    border-width: 0 1.5px 1.5px 0;
+  }
+
+  .sheet__corners i:nth-child(4) {
+    inset: auto auto 0 0;
+    border-width: 0 0 1.5px 1.5px;
+  }
+
+  .sheet__link:is(:hover, :focus-visible) .sheet__corners i {
+    opacity: 1;
+  }
+
+  .sheet__link:is(:hover, :focus-visible) .sheet__corners i:nth-child(1) {
+    inset: -7px auto auto -7px;
+  }
+
+  .sheet__link:is(:hover, :focus-visible) .sheet__corners i:nth-child(2) {
+    inset: -7px -7px auto auto;
+  }
+
+  .sheet__link:is(:hover, :focus-visible) .sheet__corners i:nth-child(3) {
+    inset: auto -7px -7px auto;
+  }
+
+  .sheet__link:is(:hover, :focus-visible) .sheet__corners i:nth-child(4) {
+    inset: auto auto -7px -7px;
+  }
+
+  /* Full-width sheet: cover beside its title block */
+  @media (min-width: 64.01rem) {
+    .sheet--12 .sheet__link {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .sheet--12 .sheet__media {
+      min-height: 25rem;
+      border-radius: calc(var(--r-sheet) - 1px) 0 0 calc(var(--r-sheet) - 1px);
+    }
+
+    .sheet--12 .sheet__block {
+      grid-template-rows: 1fr auto;
+      border-top: 0;
+      border-left: 1px solid var(--line-strong);
+      border-radius: 0 var(--r-sheet) var(--r-sheet) 0;
+    }
+
+    .sheet--12 .sheet__main {
+      align-content: end;
+      padding-top: 4.5rem;
+    }
+
+    .sheet--12 .sheet__title {
+      font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.25rem);
+    }
+
+    .sheet--12 .sheet__view {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .sheet--7,
+    .sheet--5 {
+      grid-column: span 6;
+    }
+
+    .sheet .sheet__media,
+    .sheet--7 .sheet__media {
+      min-height: 0;
+      flex: none;
+      aspect-ratio: 16 / 10;
+    }
+
+    .sheet .sheet__block {
+      flex: 1;
+      grid-template-rows: 1fr auto;
+    }
+
+    .sheet .sheet__view-text {
+      display: none;
+    }
+  }
+
+  @media (max-width: 44rem) {
+    .sheet--7,
+    .sheet--5 {
+      grid-column: span 12;
+    }
+
+    .sheet__block {
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+    }
+
+    .sheet__main {
+      padding-inline: 1.1rem;
+    }
+
+    .sheet__stack {
+      display: none;
+    }
+
+    .sheet__category {
+      flex: 1;
+    }
+  }
+}

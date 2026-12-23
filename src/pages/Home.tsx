@@ -1,5 +1,6 @@
 import { useMatch } from "react-router";
 import { About } from "@/components/about/About";
+import { Certificates } from "@/components/certificates/Certificates";
 import { ScrollProgress } from "@/components/common/ScrollProgress";
 import { Contact } from "@/components/contact/Contact";
 import { Experience } from "@/components/experience/Experience";
@@ -27,6 +28,7 @@ const page = (
       <SelectedWork />
       <Skills />
       <Experience />
+      <Certificates />
       <Contact />
     </main>
     <Footer />

@@ -1,4 +1,4 @@
-/** Logos from Devicon (MIT). Skills without one show their tile instead. */
+/** Logos from Devicon (MIT), plus SignalR's own. Skills without one show their tile instead. */
 import csharp from "devicon/icons/csharp/csharp-original.svg?url";
 import cplusplus from "devicon/icons/cplusplus/cplusplus-original.svg?url";
 import python from "devicon/icons/python/python-original.svg?url";
@@ -10,7 +10,7 @@ import dotnet from "devicon/icons/dot-net/dot-net-original.svg?url";
 import entityframeworkcore from "devicon/icons/entityframeworkcore/entityframeworkcore-original.svg?url";
 import jwt from "devicon/icons/jwt/jwt-original.svg?url";
 import oauth from "devicon/icons/oauth/oauth-original.svg?url";
-import nodejs from "devicon/icons/nodejs/nodejs-original.svg?url";
+import nodejs from "devicon/icons/nodejs/nodejs-original-wordmark.svg?url";
 import microsoftsqlserver from "devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg?url";
 import mongodb from "devicon/icons/mongodb/mongodb-original.svg?url";
 import redis from "devicon/icons/redis/redis-original.svg?url";
@@ -26,6 +26,8 @@ import postman from "devicon/icons/postman/postman-original.svg?url";
 import react from "devicon/icons/react/react-original.svg?url";
 import html5 from "devicon/icons/html5/html5-original.svg?url";
 import css3 from "devicon/icons/css3/css3-original.svg?url";
+/** Not in Devicon: the official mark, kept in the project. */
+import signalr from "@/assets/logos/signalr.webp";
 
 /**
  * The stack as a periodic table. Sourced from the TECHNICAL SKILLS section of the résumé in
@@ -51,8 +53,6 @@ export interface SkillElement {
   family: SkillFamily;
   /** URL of the technology's logo, shown in the detail panel. */
   logo?: string;
-  /** Other spellings used in project and experience data, for the "Used in" list. */
-  aliases?: string[];
 }
 
 export const elements: SkillElement[] = [
@@ -64,10 +64,10 @@ export const elements: SkillElement[] = [
   { symbol: "Js", name: "JavaScript", family: "languages", logo: javascript },
 
   { symbol: "As", name: "ASP.NET Core", family: "backend", logo: dotnetcore },
-  { symbol: "Nt", name: ".NET", family: "backend", logo: dotnet, aliases: [".NET 8", ".NET 9"] },
-  { symbol: "Ef", name: "Entity Framework Core", family: "backend", logo: entityframeworkcore, aliases: ["EF Core"] },
-  { symbol: "Ra", name: "REST APIs", family: "backend", aliases: ["REST API"] },
-  { symbol: "Sr", name: "SignalR", family: "backend" },
+  { symbol: "Nt", name: ".NET", family: "backend", logo: dotnet },
+  { symbol: "Ef", name: "Entity Framework Core", family: "backend", logo: entityframeworkcore },
+  { symbol: "Ra", name: "REST APIs", family: "backend" },
+  { symbol: "Sr", name: "SignalR", family: "backend", logo: signalr },
   { symbol: "Md", name: "MediatR", family: "backend" },
   { symbol: "Jw", name: "JWT", family: "backend", logo: jwt },
   { symbol: "Oa", name: "OAuth2", family: "backend", logo: oauth },
@@ -82,13 +82,13 @@ export const elements: SkillElement[] = [
   { symbol: "Ms", name: "Microservices", family: "architecture" },
   { symbol: "Cq", name: "CQRS", family: "architecture" },
   { symbol: "Ca", name: "Clean Architecture", family: "architecture" },
-  { symbol: "Dd", name: "Domain-Driven Design", family: "architecture", aliases: ["DDD"] },
+  { symbol: "Dd", name: "Domain-Driven Design", family: "architecture" },
   { symbol: "Rq", name: "RabbitMQ", family: "architecture", logo: rabbitmq },
   { symbol: "Kf", name: "Kafka", family: "architecture", logo: apachekafka },
 
-  { symbol: "Dk", name: "Docker", family: "devops", logo: docker, aliases: ["Docker Compose"] },
+  { symbol: "Dk", name: "Docker", family: "devops", logo: docker },
   { symbol: "K8", name: "Kubernetes", family: "devops", logo: kubernetes },
-  { symbol: "Ga", name: "GitHub Actions", family: "devops", logo: githubactions, aliases: ["CI/CD"] },
+  { symbol: "Ga", name: "GitHub Actions", family: "devops", logo: githubactions },
   { symbol: "Gt", name: "Git", family: "devops", logo: git },
   { symbol: "Az", name: "Azure", family: "devops", logo: azure },
   { symbol: "Pm", name: "Postman", family: "devops", logo: postman },
@@ -97,9 +97,9 @@ export const elements: SkillElement[] = [
   { symbol: "Ht", name: "HTML", family: "frontend", logo: html5 },
   { symbol: "Cs", name: "CSS", family: "frontend", logo: css3 },
 
-  { symbol: "So", name: "SOLID", family: "core", aliases: ["SOLID Principles"] },
+  { symbol: "So", name: "SOLID", family: "core" },
   { symbol: "Dp", name: "Design Patterns", family: "core" },
-  { symbol: "Td", name: "Test-Driven Development", family: "core", aliases: ["TDD"] },
+  { symbol: "Td", name: "Test-Driven Development", family: "core" },
   { symbol: "Ut", name: "Unit & integration testing", family: "core" },
   { symbol: "Sd", name: "System Design", family: "core" },
 ];

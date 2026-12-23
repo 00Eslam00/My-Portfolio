@@ -1,38 +1,9 @@
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
 import { EASE, inView, stagger } from "@/animations/variants";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { openState } from "@/components/projects/projectNavigation";
-import { projects } from "@/content/projects";
-import { experience } from "@/data/experience";
 import { SKILL_FAMILIES, elements, familyLabel, type SkillElement, type SkillFamily } from "@/data/skills";
 import "./skills.css";
-
-const normalize = (text: string) => text.trim().toLowerCase();
-
-interface Usage {
-  projects: { slug: string; title: string }[];
-  roles: string[];
-}
-
-/** Where each skill shows up in the portfolio's own projects and roles. */
-function buildUsage(): Map<SkillElement, Usage> {
-  const usage = new Map<SkillElement, Usage>();
-  for (const element of elements) {
-    const names = new Set([element.name, ...(element.aliases ?? [])].map(normalize));
-    const uses = (technologies: string[]) => technologies.some((tech) => names.has(normalize(tech)));
-    usage.set(element, {
-      projects: projects
-        .filter((project) => uses(project.technologies))
-        .map(({ slug, title }) => ({ slug, title })),
-      roles: experience
-        .filter((entry) => uses(entry.technologies))
-        .map((entry) => `${entry.position}, ${entry.organization}`),
-    });
-  }
-  return usage;
-}
 
 /** Fetches every logo once the table is in sight, so the first hover shows its logo at once. */
 let logosLoaded = false;
@@ -48,7 +19,6 @@ const tile: Variants = {
 };
 
 export function Skills() {
-  const usage = useMemo(buildUsage, []);
   const [family, setFamily] = useState<SkillFamily | null>(null);
   const [active, setActive] = useState<SkillElement | null>(null);
 
@@ -57,15 +27,13 @@ export function Skills() {
     [],
   );
 
-  const used = active ? usage.get(active) : undefined;
-
   return (
     <section id="skills" className="section skills" aria-labelledby="skills-title">
       <div className="shell">
         <SectionHeading
           id="skills-title"
           title="The periodic table of my stack"
-          lead={`${elements.length} elements in ${SKILL_FAMILIES.length} families. Hover or focus a tile to see where I've used it, or pick a family to light it up.`}
+          lead={`${elements.length} elements in ${SKILL_FAMILIES.length} families. Hover or focus a tile to see its logo, or pick a family to light it up.`}
         />
 
         <div className="families" role="group" aria-label="Highlight a family">
@@ -134,10 +102,6 @@ export function Skills() {
                   {active.logo ? (
                     <div className="detail__logo" aria-hidden="true">
                       <img src={active.logo} alt="" decoding="async" draggable={false} />
-                      <span className="detail__badge">
-                        <span className="mono">{String(elements.indexOf(active) + 1).padStart(2, "0")}</span>
-                        <strong>{active.symbol}</strong>
-                      </span>
                     </div>
                   ) : (
                     <div className="detail__tile" aria-hidden="true">
@@ -147,26 +111,6 @@ export function Skills() {
                   )}
                   <p className="detail__name">{active.name}</p>
                   <p className="detail__family mono">{familyLabel(active.family)}</p>
-
-                  {used && (used.projects.length > 0 || used.roles.length > 0) ? (
-                    <div className="detail__uses">
-                      <p className="detail__label mono">Used in</p>
-                      <ul>
-                        {used.projects.map((project) => (
-                          <li key={project.slug}>
-                            <Link className="draw-link" to={`/work/${project.slug}`} state={openState}>
-                              {project.title}
-                            </Link>
-                          </li>
-                        ))}
-                        {used.roles.map((role) => (
-                          <li key={role}>{role}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : (
-                    <p className="detail__note">Part of how I work across every project.</p>
-                  )}
                 </motion.div>
               ) : (
                 <motion.p
@@ -176,7 +120,7 @@ export function Skills() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
-                  Hover a tile to see where I've used it.
+                  Hover a tile to see it up close.
                 </motion.p>
               )}
             </AnimatePresence>

@@ -92,7 +92,8 @@ interface LightboxProps {
   onClose: () => void;
 }
 
-function Lightbox({ images, carousel, onClose }: LightboxProps) {
+/** Full-screen image viewer: Escape closes it, arrow keys and swipes move between images. */
+export function Lightbox({ images, carousel, onClose }: LightboxProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { next, previous } = carousel;
   useDialog(ref, onClose);

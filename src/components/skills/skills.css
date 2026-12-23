@@ -221,32 +221,6 @@
     object-fit: contain;
   }
 
-  .detail__badge {
-    position: absolute;
-    right: -0.9rem;
-    bottom: -0.9rem;
-    display: grid;
-    width: 3.1rem;
-    aspect-ratio: 1;
-    padding: 0.3rem 0.35rem;
-    border: 3px solid var(--surface);
-    border-radius: 10px;
-    background: var(--fam);
-    color: var(--surface);
-  }
-
-  .detail__badge span {
-    font-size: 0.5625rem;
-    line-height: 1;
-  }
-
-  .detail__badge strong {
-    align-self: end;
-    font-size: 1.05rem;
-    font-weight: var(--weight-semibold);
-    line-height: 1;
-  }
-
   .detail__name {
     margin-top: 1.25rem;
     font-size: var(--text-h4);
@@ -263,37 +237,7 @@
     text-transform: uppercase;
   }
 
-  .detail__uses {
-    margin-top: 1.4rem;
-  }
-
-  .detail__label {
-    color: var(--ink-2);
-    font-size: var(--text-label);
-    letter-spacing: var(--tracking-caps);
-    text-transform: uppercase;
-  }
-
-  .detail__uses ul {
-    display: grid;
-    gap: 0.5rem;
-    margin-top: 0.6rem;
-    font-size: var(--text-small);
-  }
-
-  .detail__uses li {
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .detail__uses a {
-    color: var(--accent);
-    font-weight: var(--weight-medium);
-  }
-
-  .detail__note,
   .detail__empty {
-    margin-top: 1.4rem;
     color: var(--ink-2);
     font-size: var(--text-small);
   }

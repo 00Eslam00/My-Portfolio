@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
-import { drawPath, imageMask, inView, rise, stagger } from "@/animations/variants";
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { profile } from "@/data/profile";
+import { Mail } from "lucide-react";
+import { drawX, imageMask, inView, rise, stagger } from "@/animations/variants";
+import { AnimatedText } from "@/components/common/AnimatedText";
+import { GithubIcon, LinkedinIcon } from "@/components/common/BrandIcons";
+import { projects } from "@/content/projects";
+import { profile, sections } from "@/data/profile";
 import {
   LearningFigure,
   MindsetFigure,
@@ -44,70 +47,25 @@ const cells = [
   },
 ];
 
-/** Areas of work, as a connected map. Positions are percentages of the figure. */
-const topics = [
-  { label: "Backend engineering", x: 50, y: 50, core: true },
-  { label: "REST APIs", x: 20, y: 24 },
-  { label: "Database design", x: 78, y: 21 },
-  { label: "System architecture", x: 84, y: 60 },
-  { label: "Real-time systems", x: 62, y: 87 },
-  { label: "Distributed systems", x: 21, y: 82 },
-  { label: "Clean Architecture", x: 12, y: 52 },
+/** Quick facts under the introduction. Every value comes from the résumé or the project list. */
+const facts = [
+  { label: "Based in", value: profile.location },
+  { label: "Focus", value: "Backend / Full-stack" },
+  { label: "Building since", value: "2023" },
+  { label: "Education", value: "B.Sc. Computer Science" },
+  { label: "Projects shipped", value: String(projects.length) },
+  { label: "Problems solved", value: "1,000+" },
 ];
 
-const links: [number, number][] = [
-  [0, 1],
-  [0, 2],
-  [0, 3],
-  [0, 4],
-  [0, 5],
-  [0, 6],
-  [1, 6],
-  [2, 3],
-  [4, 5],
+const socials = [
+  { label: "GitHub", href: profile.github, icon: <GithubIcon /> },
+  { label: "LinkedIn", href: profile.linkedin, icon: <LinkedinIcon /> },
+  { label: "Email", href: `mailto:${profile.email}`, icon: <Mail aria-hidden="true" /> },
 ];
 
-function TechnologyMap() {
-  return (
-    <motion.figure
-      className="topic-map"
-      aria-label="Areas of work, connected around backend engineering"
-      variants={stagger(0.07, 0.1)}
-      initial="hidden"
-      whileInView="shown"
-      viewport={inView}
-    >
-      <svg viewBox="0 0 160 88" aria-hidden="true">
-        {links.map(([from, to]) => {
-          const a = topics[from]!;
-          const b = topics[to]!;
-          return (
-            <motion.path
-              key={`${from}-${to}`}
-              d={`M${a.x * 1.6} ${a.y * 0.88}L${b.x * 1.6} ${b.y * 0.88}`}
-              className={from === 0 ? undefined : "is-minor"}
-              variants={drawPath}
-            />
-          );
-        })}
-      </svg>
-      <ul>
-        {topics.map((topic, index) => (
-          <li key={topic.label} style={{ left: `${topic.x}%`, top: `${topic.y}%` }}>
-            <motion.span
-              className={`topic ${topic.core ? "topic--core" : ""}`}
-              variants={rise}
-              style={{ ["--i" as string]: index }}
-            >
-              {topic.label}
-            </motion.span>
-          </li>
-        ))}
-      </ul>
-    </motion.figure>
-  );
-}
+const sectionNumber = String(sections.findIndex((section) => section.id === "about") + 1).padStart(2, "0");
 
+/** The photo as a card: on hover it moves closer, and the name and links slide in over it. */
 function Portrait({ src }: { src: string }) {
   return (
     <motion.figure className="portrait" initial="hidden" whileInView="shown" viewport={inView}>
@@ -121,10 +79,21 @@ function Portrait({ src }: { src: string }) {
           decoding="async"
         />
       </motion.div>
-      <figcaption>
-        <span>{profile.name}</span>
-        <span className="mono">{profile.location}</span>
-      </figcaption>
+      <figcaption className="portrait__name">{profile.name}</figcaption>
+      <ul className="portrait__links" aria-label="Find me online">
+        {socials.map((social) => (
+          <li key={social.label}>
+            <a
+              className="portrait__link"
+              href={social.href}
+              aria-label={social.label}
+              {...(social.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
+              {social.icon}
+            </a>
+          </li>
+        ))}
+      </ul>
     </motion.figure>
   );
 }
@@ -133,29 +102,59 @@ export function About() {
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="shell">
-        <SectionHeading id="about-title" title="A Little About Me" />
+        <motion.header
+          className="about-head"
+          variants={stagger(0.12)}
+          initial="hidden"
+          whileInView="shown"
+          viewport={inView}
+        >
+          <motion.p className="about-head__eyebrow mono" variants={rise}>
+            <span>{sectionNumber}</span>
+            <i aria-hidden="true" />
+            The person behind the work
+          </motion.p>
+          <h2 id="about-title" className="about-head__title">
+            <AnimatedText text="About me" />
+          </h2>
+          <motion.span className="about-head__rule" variants={drawX} aria-hidden="true" />
+        </motion.header>
 
         <div className={`about__lead ${profile.portrait ? "has-portrait" : ""}`}>
           {profile.portrait && <Portrait src={profile.portrait} />}
           <motion.div
             className="about__text"
-            variants={stagger(0.12)}
+            variants={stagger(0.1)}
             initial="hidden"
             whileInView="shown"
             viewport={inView}
           >
+            <motion.p className="about__eyebrow mono" variants={rise}>
+              <i aria-hidden="true" />
+              Who am I?
+            </motion.p>
             <motion.p className="about__statement" variants={rise}>
-              I'm a software engineer who enjoys understanding complex systems, designing clean architectures, and
-              building reliable software.
+              I build <em>reliable systems</em> where <em>architecture</em> meets <em>code.</em>
             </motion.p>
-            <motion.p className="about__detail" variants={rise}>
-              Most of my work sits behind the interface: REST APIs, database design, and distributed or real-time
-              applications that have to stay correct when several things happen at once. I care about software that
-              scales in two ways, with its traffic and with the number of people who have to change it later.
-            </motion.p>
-            {profile.portrait && <TechnologyMap />}
+            <div className="about__columns">
+              <motion.p variants={rise}>
+                I'm <strong>{profile.name.split(" ")[0]}</strong>, a software engineer who enjoys understanding complex
+                systems, designing clean architectures, and building reliable software.
+              </motion.p>
+              <motion.p variants={rise}>
+                Most of my work sits behind the interface: REST APIs, database design, and distributed or real-time
+                applications that have to stay correct when several things happen at once.
+              </motion.p>
+            </div>
+            <motion.dl className="about__facts" variants={rise}>
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="mono">{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </motion.dl>
           </motion.div>
-          {!profile.portrait && <TechnologyMap />}
         </div>
 
         <motion.ul

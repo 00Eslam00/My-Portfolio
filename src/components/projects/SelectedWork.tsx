@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { projects } from "@/content/projects";
 import { PROJECT_CATEGORIES } from "@/types/project";
 import { ProjectFilters, type FilterOption } from "./ProjectFilters";
-import { ProjectGrid } from "./ProjectGrid";
+import { ProjectAccordion } from "./ProjectAccordion";
 import "./projects.css";
 
 const ALL = "All";
@@ -41,7 +41,7 @@ export function SelectedWork() {
         <p className="sr-only" role="status">
           {`Showing ${visible.length} of ${projects.length} projects`}
         </p>
-        <ProjectGrid
+        <ProjectAccordion
           projects={visible}
           numberOf={(project) => projects.indexOf(project) + 1}
         />

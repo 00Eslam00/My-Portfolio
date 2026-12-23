@@ -10,9 +10,10 @@ const portraits = import.meta.glob<string>("../assets/portrait.{webp,avif,jpg,jp
 export const profile = {
   name: "Eslam Amin Mostafa",
   label: "Software Engineer · Backend & Full-Stack",
-  headline: ["Building Reliable Systems.", "Creating Meaningful Software."],
+  /** The hero headline, one entry per line. The last line is set in the accent colour. */
+  headline: ["Backend", "systems", "that hold."],
   introduction:
-    "I'm a software engineer focused on building scalable backend systems, thoughtful APIs, and modern software solutions. I enjoy solving complex engineering problems and transforming ideas into reliable products.",
+    "I build REST APIs, real-time features and event-driven microservices in C# and ASP.NET Core, and the React screens on top of them.",
   location: "Giza, Egypt",
   email: "eslamaminmostafa0@gmail.com",
   github: "https://github.com/00Eslam00",

@@ -11,7 +11,7 @@
 
   .hero__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 3vw, 4rem);
     align-items: center;
   }
@@ -25,11 +25,13 @@
     margin-bottom: 1.6rem;
   }
 
+  /* Editorial headline: one short word or two per line, set very large in capitals. */
   .hero__title {
-    font-size: var(--text-display);
-    font-weight: var(--weight-display);
-    line-height: var(--leading-display);
-    letter-spacing: var(--tracking-display);
+    font-size: clamp(3rem, 0.5rem + 8vw, 8.25rem);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
   }
 
   .hero__line {
@@ -39,32 +41,13 @@
     padding-bottom: 0.06em;
   }
 
-  .hero__line + .hero__line {
-    margin-top: 0.14em;
-  }
-
-  /* Drafting baseline under each headline line. */
-  .hero__guide {
-    position: absolute;
-    left: -2rem;
-    right: -3rem;
-    bottom: 0.1em;
-    height: 1px;
-    background: var(--accent);
-    transform-origin: left;
-    z-index: -1;
-  }
-
-  .hero__name {
-    margin-top: 1.9rem;
-    font-size: var(--text-lead);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-ui);
+  .hero__line--accent {
+    color: var(--accent);
   }
 
   .hero__intro {
     max-width: 35rem;
-    margin-top: 0.6rem;
+    margin-top: 1.9rem;
     color: var(--ink-2);
     font-size: var(--text-lead);
     line-height: var(--leading-body);
@@ -94,10 +77,9 @@
 
   .hero__visual {
     position: relative;
-    width: 108%;
-    max-width: 46rem;
-    justify-self: end;
-    margin-right: -3%;
+    justify-self: center;
+    align-self: start;
+    margin-top: calc(-1 * clamp(3rem, 8vh, 6rem));
   }
 
   .hero__scroll {
@@ -205,10 +187,7 @@
     }
 
     .hero__visual {
-      width: 100%;
-      max-width: 36rem;
-      margin: 1rem auto 0;
-      justify-self: center;
+      margin: 2.5rem auto 0;
     }
 
     .hero-bg__grid {

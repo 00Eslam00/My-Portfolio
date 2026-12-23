@@ -77,3 +77,41 @@
     }
   }
 }
+
+@layer components {
+  /* ScrambleText: words never break; each letter holds its final width while it decodes. */
+  .scramble__word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .scramble__char {
+    position: relative;
+    display: inline-block;
+  }
+
+  .scramble__char:not([data-state="done"]) > .scramble__final {
+    visibility: hidden;
+  }
+
+  .scramble__glyph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: var(--weight-medium);
+    font-size: 0.82em;
+  }
+
+  .scramble__char[data-state="done"] > .scramble__final {
+    animation: scramble-settle 260ms var(--ease);
+  }
+
+  @keyframes scramble-settle {
+    from {
+      color: var(--accent);
+    }
+  }
+}

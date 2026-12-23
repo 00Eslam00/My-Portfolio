@@ -1,10 +1,7 @@
 import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
-import { drawX, imageMask, inView, rise, stagger } from "@/animations/variants";
+import { drawX, inView, rise, stagger } from "@/animations/variants";
 import { AnimatedText } from "@/components/common/AnimatedText";
-import { GithubIcon, LinkedinIcon } from "@/components/common/BrandIcons";
-import { projects } from "@/content/projects";
-import { profile, sections } from "@/data/profile";
+import { profile } from "@/data/profile";
 import {
   LearningFigure,
   MindsetFigure,
@@ -47,57 +44,6 @@ const cells = [
   },
 ];
 
-/** Quick facts under the introduction. Every value comes from the résumé or the project list. */
-const facts = [
-  { label: "Based in", value: profile.location },
-  { label: "Focus", value: "Backend / Full-stack" },
-  { label: "Building since", value: "2023" },
-  { label: "Education", value: "B.Sc. Computer Science" },
-  { label: "Projects shipped", value: String(projects.length) },
-  { label: "Problems solved", value: "1,000+" },
-];
-
-const socials = [
-  { label: "GitHub", href: profile.github, icon: <GithubIcon /> },
-  { label: "LinkedIn", href: profile.linkedin, icon: <LinkedinIcon /> },
-  { label: "Email", href: `mailto:${profile.email}`, icon: <Mail aria-hidden="true" /> },
-];
-
-const sectionNumber = String(sections.findIndex((section) => section.id === "about") + 1).padStart(2, "0");
-
-/** The photo as a card: on hover it moves closer, and the name and links slide in over it. */
-function Portrait({ src }: { src: string }) {
-  return (
-    <motion.figure className="portrait" initial="hidden" whileInView="shown" viewport={inView}>
-      <motion.div className="portrait__frame" variants={imageMask}>
-        <img
-          src={src}
-          alt={`Portrait of ${profile.name}`}
-          width={560}
-          height={700}
-          loading="lazy"
-          decoding="async"
-        />
-      </motion.div>
-      <figcaption className="portrait__name">{profile.name}</figcaption>
-      <ul className="portrait__links" aria-label="Find me online">
-        {socials.map((social) => (
-          <li key={social.label}>
-            <a
-              className="portrait__link"
-              href={social.href}
-              aria-label={social.label}
-              {...(social.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-            >
-              {social.icon}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </motion.figure>
-  );
-}
-
 export function About() {
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
@@ -110,7 +56,6 @@ export function About() {
           viewport={inView}
         >
           <motion.p className="about-head__eyebrow mono" variants={rise}>
-            <span>{sectionNumber}</span>
             <i aria-hidden="true" />
             The person behind the work
           </motion.p>
@@ -120,15 +65,14 @@ export function About() {
           <motion.span className="about-head__rule" variants={drawX} aria-hidden="true" />
         </motion.header>
 
-        <div className={`about__lead ${profile.portrait ? "has-portrait" : ""}`}>
-          {profile.portrait && <Portrait src={profile.portrait} />}
-          <motion.div
-            className="about__text"
-            variants={stagger(0.1)}
-            initial="hidden"
-            whileInView="shown"
-            viewport={inView}
-          >
+        <motion.div
+          className="about__lead"
+          variants={stagger(0.1)}
+          initial="hidden"
+          whileInView="shown"
+          viewport={inView}
+        >
+          <div className="about__intro">
             <motion.p className="about__eyebrow mono" variants={rise}>
               <i aria-hidden="true" />
               Who am I?
@@ -136,26 +80,18 @@ export function About() {
             <motion.p className="about__statement" variants={rise}>
               I build <em>reliable systems</em> where <em>architecture</em> meets <em>code.</em>
             </motion.p>
-            <div className="about__columns">
-              <motion.p variants={rise}>
-                I'm <strong>{profile.name.split(" ")[0]}</strong>, a software engineer who enjoys understanding complex
-                systems, designing clean architectures, and building reliable software.
-              </motion.p>
-              <motion.p variants={rise}>
-                Most of my work sits behind the interface: REST APIs, database design, and distributed or real-time
-                applications that have to stay correct when several things happen at once.
-              </motion.p>
-            </div>
-            <motion.dl className="about__facts" variants={rise}>
-              {facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="mono">{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </motion.dl>
-          </motion.div>
-        </div>
+          </div>
+          <div className="about__body">
+            <motion.p variants={rise}>
+              I'm <strong>{profile.name.split(" ")[0]}</strong>, a software engineer who enjoys understanding complex
+              systems, designing clean architectures, and building reliable software.
+            </motion.p>
+            <motion.p variants={rise}>
+              I care about software that scales in two ways: with its traffic, and with the number of people who have
+              to change it later.
+            </motion.p>
+          </div>
+        </motion.div>
 
         <motion.ul
           className="bento"

@@ -1,19 +1,12 @@
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Download, MapPin } from "lucide-react";
-import { useEffect, useRef } from "react";
-import { EASE, rise, stagger } from "@/animations/variants";
-import { AnimatedText } from "@/components/common/AnimatedText";
+import { useRef } from "react";
+import { rise, stagger } from "@/animations/variants";
 import { MagneticButton } from "@/components/common/MagneticButton";
+import { ScrambleText } from "@/components/common/ScrambleText";
 import { profile } from "@/data/profile";
-import { ArchitectureVisual } from "./ArchitectureVisual";
 import { HeroBackground } from "./HeroBackground";
+import { IdCard } from "./IdCard";
 import "./hero.css";
 
 export function Hero() {
@@ -23,23 +16,8 @@ export function Hero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const fade = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
-
-  // The drawing starts assembled and explodes into layers as the page opens.
-  const spread = useMotionValue(reduced ? 1 : 0);
-  useEffect(() => {
-    if (reduced) {
-      spread.set(1);
-      return;
-    }
-    const controls = animate(spread, 1, {
-      delay: 0.55,
-      duration: 2,
-      ease: EASE,
-    });
-    return () => controls.stop();
-  }, [spread, reduced]);
 
   return (
     <section ref={ref} id="home" className="hero" aria-labelledby="hero-title">
@@ -57,34 +35,15 @@ export function Hero() {
 
           <h1 id="hero-title" className="hero__title">
             {profile.headline.map((line, index) => (
-              <span className="hero__line" key={line}>
-                <AnimatedText
-                  text={line}
-                  trigger="load"
-                  delay={0.25 + index * 0.22}
-                  each={0.08}
-                />{" "}
-                <motion.span
-                  className="hero__guide"
-                  aria-hidden="true"
-                  initial={{ scaleX: 0, opacity: 0.9 }}
-                  animate={{ scaleX: 1, opacity: 0.28 }}
-                  transition={{
-                    scaleX: {
-                      duration: 1,
-                      ease: EASE,
-                      delay: 0.1 + index * 0.22,
-                    },
-                    opacity: { duration: 1, delay: 1.2 },
-                  }}
-                />
+              <span
+                className={`hero__line ${index === profile.headline.length - 1 ? "hero__line--accent" : ""}`}
+                key={line}
+              >
+                <ScrambleText text={line} delay={0.3 + index * 0.3} />
               </span>
             ))}
           </h1>
 
-          <motion.p className="hero__name" variants={rise}>
-            {profile.name}
-          </motion.p>
           <motion.p className="hero__intro" variants={rise}>
             {profile.introduction}
           </motion.p>
@@ -120,7 +79,7 @@ export function Hero() {
           className="hero__visual"
           style={reduced ? undefined : { y: visualY }}
         >
-          <ArchitectureVisual spread={spread} />
+          <IdCard />
         </motion.div>
       </div>
 
